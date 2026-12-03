@@ -1,7 +1,7 @@
-local p = require("divine-machinery.palette")
+local mode = vim.o.background == "dark" and "dark" or "light"
+local p = require("divine-machinery.palette").get(mode)
 
 vim.cmd("highlight clear")
-vim.o.background = "light"
 vim.g.colors_name = "divine-machinery"
 
 for i, c in ipairs(p.ansi) do
@@ -53,9 +53,9 @@ hl("DiagnosticError", { fg = p.red })
 hl("DiagnosticWarn", { fg = p.yellow })
 hl("DiagnosticInfo", { fg = p.blue })
 hl("DiagnosticHint", { fg = p.cyan })
-hl("DiffAdd", { bg = "#cfd9bf" })
-hl("DiffDelete", { bg = "#e3c6bb" })
-hl("DiffChange", { bg = "#c9d1cc" })
+hl("DiffAdd", { bg = p.diff_add })
+hl("DiffDelete", { bg = p.diff_delete })
+hl("DiffChange", { bg = p.diff_change })
 
 -- Git
 hl("Added", { fg = p.green })
